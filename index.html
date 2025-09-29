@@ -1,0 +1,274 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>O Churrasquin • Cardápio</title>
+  <link rel="icon" href="logo.webp">
+  <meta name="description" content="Cardápio online d'O Churrasquin. Espetinhos, acompanhamentos, jantinhas e bebidas." />
+  <meta name="theme-color" content="#111111" />
+  <style>
+    :root{--bg:#0b0b0b;--card:#171717;--muted:#a1a1aa;--text:#fafafa;--accent:#f97316;--accent-2:#fb923c;--stroke:#262626;}
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:950px;margin:0 auto;padding:20px}
+    header{position:sticky;top:0;background:linear-gradient(180deg,rgba(11,11,11,.95),rgba(11,11,11,.75));backdrop-filter:saturate(140%) blur(6px);z-index:10;border-bottom:1px solid var(--stroke)}
+    .head{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 0;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;box-shadow:0 6px 30px rgba(249,115,22,.25)}
+    .logo img{width:42px;height:42px;border-radius:12px;display:block}
+    .title{line-height:1}
+    h1{font-size:1.25rem;margin:0}
+    .muted{color:var(--muted);font-size:.9rem}
+    .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--stroke);padding:10px 12px;border-radius:14px;min-width:220px}
+    .search input{all:unset;width:100%}
+    .pill{border:1px solid var(--stroke);background:var(--card);padding:8px 12px;border-radius:999px;font-size:.88rem}
+    .pill[aria-pressed="true"]{border-color:transparent;background:linear-gradient(180deg,var(--accent),var(--accent-2));color:#111;font-weight:700}
+
+    section{padding:22px 0}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .card{grid-column:span 12;background:var(--card);border:1px solid var(--stroke);border-radius:18px;padding:16px}
+    @media (min-width:700px){.card{grid-column:span 6}}
+    @media (min-width:980px){.card{grid-column:span 4}}
+    .item-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}
+    .item-title{font-weight:700}
+    .price{font-weight:800;background:linear-gradient(180deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .desc{color:var(--muted);font-size:.95rem}
+
+    /* thumbs */
+    .thumb{width:100%;aspect-ratio:4/3;background:#0f0f0f;border:1px solid var(--stroke);border-radius:14px;overflow:hidden;margin-bottom:10px;position:relative}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02)}
+    .thumb:after{content:"";position:absolute;inset:0;box-shadow:inset 0 -40px 80px rgba(0,0,0,.25)}
+    .card:hover .thumb img{transform:scale(1.05);transition:transform .25s ease}
+
+    h2{font-size:1.25rem;margin:10px 0 8px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:10px;flex-wrap:wrap}
+    .divider{height:1px;background:linear-gradient(90deg,transparent,var(--stroke),transparent);margin:6px 0 14px}
+
+    footer{margin:40px 0 60px;border-top:1px dashed var(--stroke);padding-top:16px;color:var(--muted);font-size:.95rem}
+
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .btn{cursor:pointer;border:1px solid var(--stroke);background:#111;padding:10px 14px;border-radius:12px}
+    .btn.primary{border-color:transparent;background:linear-gradient(180deg,var(--accent),var(--accent-2));color:#111;font-weight:800}
+
+    .wa{position:fixed;right:16px;bottom:16px;background:#25D366;border-radius:999px;color:#111;padding:14px 16px;font-weight:800;box-shadow:0 10px 30px rgba(37,211,102,.35)}
+    .badge{font-size:.72rem;color:#111;background:#ffd166;border-radius:999px;padding:4px 8px;margin-left:6px}
+
+    @media print{.wa,header .tools{display:none}.wrap{padding:0}.card{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <div class="brand">
+        <div class="logo"><img src="logo.webp" alt="O Churrasquin" width="42" height="42" style="display:block;border-radius:12px;"/></div>
+        <div class="title">
+          <h1>O Churrasquin</h1>
+          <div class="muted">Cardápio oficial</div>
+        </div>
+      </div>
+      <div class="tools">
+        <div class="search" role="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.35-4.35" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="11" r="7" stroke="#a1a1aa" stroke-width="2"/></svg>
+          <input id="q" placeholder="Buscar item..." aria-label="Buscar no cardápio" />
+        </div>
+        <button class="pill" data-filter="todos" aria-pressed="true">Todos</button>
+        <button class="pill" data-filter="tradicionais">Tradicionais</button>
+        <button class="pill" data-filter="especiais">Especiais</button>
+        <button class="pill" data-filter="jantinha">Jantinhas</button>
+        <button class="pill" data-filter="bebidas">Bebidas</button>
+        <span class="pill" aria-label="WhatsApp de pedidos">+55 (11) 92067-2456</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="info">
+      <div class="section-head">
+        <h2 id="info">Informações</h2>
+      </div>
+      <div class="divider"></div>
+      <div class="actions">
+        <div class="btn" id="copyLink">Copiar link do cardápio</div>
+        <a class="btn" href="#contato">Ver local e contato</a>
+        <a class="btn primary" id="openCatalog" target="_blank" rel="noopener">Ver catálogo no WhatsApp</a>
+        <div class="btn" id="toggleTheme">Alternar tema</div>
+      </div>
+      <p class="muted" style="margin-top:8px">Funcionamento: <strong>Quarta a Domingo, 17h – 23h</strong>. (Atualize conforme necessário)</p>
+    </section>
+
+    <section aria-labelledby="tradicionais">
+      <div class="section-head"><h2 id="tradicionais">Espetinhos Tradicionais</h2><span class="muted">Clássicos da brasa</span></div>
+      <div class="divider"></div>
+      <div class="grid" id="grid-tradicionais"></div>
+    </section>
+
+    <section aria-labelledby="especiais">
+      <div class="section-head"><h2 id="especiais">Espetinhos Especiais</h2><span class="muted">Sabores diferenciados</span></div>
+      <div class="divider"></div>
+      <div class="grid" id="grid-especiais"></div>
+    </section>
+
+    <section aria-labelledby="jantinha">
+      <div class="section-head"><h2 id="jantinha">Jantinhas</h2><span class="muted">Combo com acompanhamentos</span></div>
+      <div class="divider"></div>
+      <div class="grid" id="grid-jantinha"></div>
+    </section>
+
+    <section aria-labelledby="bebidas">
+      <div class="section-head"><h2 id="bebidas">Bebidas</h2><span class="muted">Bem geladas</span></div>
+      <div class="divider"></div>
+      <div class="grid" id="grid-bebidas"></div>
+    </section>
+
+    <footer id="contato" class="wrap">
+      <p><strong>Contato & Pedidos</strong><br>
+        WhatsApp: <a id="waLink" href="https://wa.me/5511920672456?text=Ol%C3%A1%20quero%20fazer%20um%20pedido%20%F0%9F%94%A5" target="_blank" rel="noopener">+55 (11) 92067-2456</a><br>
+        Endereço: <span>Atualize seu endereço aqui</span>
+      </p>
+      <p class="muted">Dica: você pode imprimir esse cardápio (Ctrl/Cmd+P) ou compartilhar o link com seus clientes.</p>
+    </footer>
+  </main>
+
+  <a class="wa" id="waFloat" href="https://wa.me/5511920672456?text=Ol%C3%A1%20quero%20fazer%20um%20pedido%20%F0%9F%94%A5" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+
+  <script>
+    const NUMERO_WPP = "5511920672456";
+
+    const CATEGORIAS = {
+      tradicionais: [
+        {nome:"Espetinho de carne bovina", img:"assets/espetinho-de-carne-bovina.webp", desc:"Alcatra/Fraldinha/Contrafilé", productLink:"https://wa.me/p/24397083786643732/5511920672456"},
+        {nome:"Espetinho de frango com tempero especial", img:"assets/espetinho-de-frango-com-tempero-especial.webp", desc:"Marinado de ervas e alho", productLink:"https://wa.me/p/24378201468517910/5511920672456"},
+        {nome:"Espetinho de queijo coalho", img:"assets/espetinho-de-queijo-coalho.webp", desc:"Douradinho por fora, macio por dentro", productLink:"https://wa.me/p/24306734092360363/5511920672456"},
+        {nome:"Espetinho de kafta", img:"assets/espetinho-de-kafta.webp", desc:"Tempero árabe", productLink:"https://wa.me/p/24774315745592060/5511920672456"},
+        {nome:"Espetinho Misto (Carne e frango)", img:"assets/espetinho-misto-carne-e-frango.webp", productLink:"https://wa.me/p/24351180367886065/5511920672456"},
+        {nome:"Espetinho Mistão (Carne, linguiça e frango)", img:"assets/espetinho-mistao-carne-linguica-e-frango.webp", productLink:"https://wa.me/p/24639826305680163/5511920672456"},
+        {nome:"Espetinho de carne com queijo coalho", img:"assets/espetinho-de-carne-com-queijo-coalho.webp", productLink:"https://wa.me/p/24538085432519057/5511920672456"},
+        {nome:"Espetinho de coração de frango", img:"assets/espetinho-de-coracao-de-frango.webp", productLink:"https://wa.me/p/31649276964687462/5511920672456"},
+        {nome:"Espetinho de linguiça toscana", img:"assets/espetinho-de-linguica-toscana.webp", productLink:"https://wa.me/p/24703512059343278/5511920672456"}
+      ],
+      especiais: [
+        {nome:"Espetinho de frango com bacon", img:"assets/espetinho-de-frango-com-bacon.webp", productLink:"https://wa.me/p/31755330657446918/5511920672456"},
+        {nome:"Espetinho de queijo coalho com mel", img:"assets/espetinho-de-queijo-coalho-com-mel.webp", productLink:"https://wa.me/p/24356242927410924/5511920672456"},
+        {nome:"Espetinho de linguiça apimentada", img:"assets/espetinho-de-linguica-apimentada.webp", desc:"Leve picância", productLink:"https://wa.me/p/24437910702570770/5511920672456"},
+        {nome:"Espetinho de kafta com queijo", img:"assets/espetinho-de-kafta-com-queijo.webp", productLink:"https://wa.me/p/24671091819217501/5511920672456"}
+      ],
+      jantinha: [
+        {nome:"Jantinha Tropeiro", img:"assets/jantinha-tropeiro.webp", productLink:"https://wa.me/p/24569750716001517/5511920672456"},
+        {nome:"Jantinha Baião", img:"assets/jantinha-baiao.webp", productLink:"https://wa.me/p/25173587165567137/5511920672456"}
+      ],
+      bebidas: [
+        {nome:"Suco Del Valle Laranja", img:"assets/suco-del-valle-laranja.webp", productLink:"https://wa.me/p/24688211477498009/5511920672456"},
+        {nome:"Suco Del Valle Uva", img:"assets/suco-del-valle-uva.webp", productLink:"https://wa.me/p/31871500472463723/5511920672456"},
+        {nome:"Fanta Laranja", img:"assets/fanta-laranja.webp", productLink:"https://wa.me/p/25071915822426535/5511920672456"},
+        {nome:"Coca-Cola ZERO", img:"assets/coca-cola-zero.webp", productLink:"https://wa.me/p/25063862166572035/5511920672456"},
+        {nome:"Coca-Cola", img:"assets/coca-cola.webp", productLink:"https://wa.me/p/24674257698867726/5511920672456"}
+      ]
+    };
+
+    const brl = v => (typeof v === 'number') ? v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}) : 'Consultar';
+
+    function makeCard(item, categoria){
+      const el = document.createElement('article');
+      el.className = 'card';
+      el.dataset.categoria = categoria;
+      const price = (item.preco!==undefined) ? brl(item.preco) : 'Consultar';
+      const hasProduct = !!item.productLink;
+      const imgSrc = item.img || 'logo.webp';
+      el.innerHTML = `
+        <div class="thumb"><img src="${imgSrc}" alt="${item.nome}" loading="lazy"></div>
+        <div class="item-head">
+          <div class="item-title">${item.nome}${item.badge ? `<span class="badge">${item.badge}</span>`:''}</div>
+          <div class="price">${price}</div>
+        </div>
+        ${item.desc ? `<div class="desc">${item.desc}</div>`:''}
+        <div class="actions">
+          <button class="btn" data-action="add" aria-label="Pré-preencher pedido no WhatsApp">Pedir este</button>
+          ${hasProduct ? `<a class="btn primary" data-action="product" href="${item.productLink}" target="_blank" rel="noopener">Ver no WhatsApp</a>` : `<button class="btn" data-action="share">Compartilhar</button>`}
+        </div>`;
+      return el;
+    }
+
+    function render(){
+      for (const [cat, list] of Object.entries(CATEGORIAS)){
+        const grid = document.querySelector(`#grid-${cat}`);
+        if (!grid) continue;
+        grid.innerHTML = '';
+        list.forEach(item => grid.appendChild(makeCard(item, cat)));
+      }
+      updateWhatsAppLinks();
+    }
+
+    function updateWhatsAppLinks(){
+      const links = document.querySelectorAll('#waLink, #waFloat');
+      links.forEach(a=>{ a.href = `https://wa.me/${NUMERO_WPP}?text=${encodeURIComponent('Olá, quero fazer um pedido 🔥')}`; });
+      const catalogBtn = document.getElementById('openCatalog');
+      if (catalogBtn) catalogBtn.href = `https://wa.me/c/${NUMERO_WPP}`;
+    }
+
+    const filterButtons = document.querySelectorAll('.pill[data-filter]');
+    let activeFilter = 'todos';
+    filterButtons.forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        filterButtons.forEach(b=>b.setAttribute('aria-pressed','false'));
+        btn.setAttribute('aria-pressed','true');
+        activeFilter = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    const q = document.getElementById('q');
+    q.addEventListener('input', applyFilters);
+
+    function applyFilters(){
+      const term = (q.value||'').toLowerCase();
+      document.querySelectorAll('.card').forEach(card=>{
+        const matchCat = activeFilter==='todos' || card.dataset.categoria===activeFilter;
+        const matchText = card.textContent.toLowerCase().includes(term);
+        card.style.display = (matchCat && matchText) ? '' : 'none';
+      })
+    }
+
+    const copyBtn = document.getElementById('copyLink');
+    copyBtn.addEventListener('click', async ()=>{
+      try{
+        await navigator.clipboard.writeText(location.href);
+        copyBtn.textContent = 'Link copiado!';
+        setTimeout(()=>copyBtn.textContent='Copiar link do cardápio',1500);
+      }catch(e){ alert('Não foi possível copiar. Copie manualmente da barra de endereço.'); }
+    });
+
+    const toggleTheme = document.getElementById('toggleTheme');
+    let dark = true;
+    toggleTheme.addEventListener('click',()=>{
+      dark = !dark;
+      document.documentElement.style.setProperty('--bg', dark?'#0b0b0b':'#fafafa');
+      document.documentElement.style.setProperty('--card', dark?'#171717':'#ffffff');
+      document.documentElement.style.setProperty('--text', dark?'#fafafa':'#0b0b0b');
+      document.documentElement.style.setProperty('--stroke', dark?'#262626':'#e4e4e7');
+      document.body.style.color = dark ? '#fafafa' : '#0b0b0b';
+    });
+
+    document.addEventListener('click', e=>{
+      const btn = e.target.closest('button.btn');
+      if(!btn) return;
+      const card = e.target.closest('.card');
+      const action = btn.dataset.action;
+      const title = card?.querySelector('.item-title')?.textContent?.trim() || '';
+      if(action==='add'){
+        const msg = `Olá! Quero 1x *${title}*.`;
+        const url = `https://wa.me/${NUMERO_WPP}?text=${encodeURIComponent(msg)}`;
+        window.open(url,'_blank');
+      }
+      if(action==='share' && navigator.share){
+        navigator.share({title: title, text: `Recomendo: ${title} d'O Churrasquin`, url: location.href});
+      }
+    })
+
+    render();
+  </script>
+</body>
+</html>
